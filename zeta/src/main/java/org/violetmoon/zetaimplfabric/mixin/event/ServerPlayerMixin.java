@@ -31,7 +31,7 @@ public abstract class ServerPlayerMixin {
 	@WrapOperation(method = "drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
 	private boolean zeta$captureDrop(Level level, Entity entity, Operation<Boolean> original, ItemStack stack, boolean dropAround, boolean includeThrowerName) {
-		Collection<ItemEntity> captured = ((ServerPlayer) (Object) this).captureDrops();
+		Collection<ItemEntity> captured = ((ServerPlayer) (Object) this).zeta$captureDrops();
 		if(captured != null && entity instanceof ItemEntity item) {
 			if(!captured.contains(item))
 				captured.add(item);

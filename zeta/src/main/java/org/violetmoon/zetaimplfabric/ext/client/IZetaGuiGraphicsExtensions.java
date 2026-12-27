@@ -24,7 +24,7 @@ public interface IZetaGuiGraphicsExtensions {
 	/**
 	 * Forge: renderComponentTooltip with an item stack (for the item's tooltip font).
 	 */
-	default void renderComponentTooltip(Font font, List<Component> tooltips, int mouseX, int mouseY, ItemStack stack) {
+	default void zeta$renderComponentTooltip(Font font, List<Component> tooltips, int mouseX, int mouseY, ItemStack stack) {
 		throw new AssertionError("implemented by GuiGraphicsExtMixin");
 	}
 
@@ -32,7 +32,7 @@ public interface IZetaGuiGraphicsExtensions {
 	 * Forge: an item tooltip with given lines; fires the tooltip component gathering (ZGatherTooltipComponents) for
 	 * the stack. Forge's AbstractContainerScreen#renderTooltip calls this; so does ours (AbstractContainerScreenMixin).
 	 */
-	default void renderTooltip(Font font, List<Component> lines, Optional<TooltipComponent> image, ItemStack stack, int mouseX, int mouseY) {
+	default void zeta$renderTooltip(Font font, List<Component> lines, Optional<TooltipComponent> image, ItemStack stack, int mouseX, int mouseY) {
 		throw new AssertionError("implemented by GuiGraphicsMixin");
 	}
 }

@@ -85,15 +85,15 @@ public class MonsterBoxModule extends ZetaModule {
 	public void onDrops(ZLivingDrops event) {
 		LivingEntity entity = event.getEntity();
 		if(enableExtraLootTable && entity.level() instanceof ServerLevel serverLevel
-				&& entity.getPersistentData().getBoolean(TAG_MONSTER_BOX_SPAWNED)
+				&& entity.zeta$getPersistentData().getBoolean(TAG_MONSTER_BOX_SPAWNED)
 				&& entity.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
 				&& ((AccessorLivingEntity) entity).quark$lastHurtByPlayerTime() > 0) {
 			LootTable loot = serverLevel.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, MONSTER_BOX_LOOT_TABLE));
 			ObjectArrayList<ItemStack> generatedLoot = loot.getRandomItems(getLootParamsBuilder(entity, true, event.getSource()).create(LootContextParamSets.ENTITY));
-			entity.captureDrops(new ArrayList<>());
+			entity.zeta$captureDrops(new ArrayList<>());
 			for(ItemStack stack : generatedLoot)
 				entity.spawnAtLocation(stack);
-			event.getDrops().addAll(entity.captureDrops(null));
+			event.getDrops().addAll(entity.zeta$captureDrops(null));
 		}
 	}
 

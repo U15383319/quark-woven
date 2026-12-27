@@ -34,34 +34,40 @@ public abstract class EntityMixin implements IZetaEntityExtensions {
 	private @Nullable Collection<ItemEntity> zeta$capturedDrops;
 
 	@Override
-	public CompoundTag getPersistentData() {
+	public CompoundTag zeta$getPersistentData() {
 		if(zeta$persistentData == null)
 			zeta$persistentData = new CompoundTag();
 		return zeta$persistentData;
 	}
 
 	@Override
-	public @Nullable Collection<ItemEntity> captureDrops() {
+	public @Nullable Collection<ItemEntity> zeta$captureDrops() {
 		return zeta$capturedDrops;
 	}
 
 	@Override
-	public @Nullable Collection<ItemEntity> captureDrops(@Nullable Collection<ItemEntity> value) {
+	public @Nullable Collection<ItemEntity> zeta$captureDrops(@Nullable Collection<ItemEntity> value) {
 		Collection<ItemEntity> old = zeta$capturedDrops;
 		zeta$capturedDrops = value;
 		return old;
 	}
 
-	@Inject(method = "saveWithoutId", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V"))
+	// Merge at RETURN so other mods storing keys under "ForgeData" (e.g. Porting Lib) neither overwrite nor get overwritten
+	@Inject(method = "saveWithoutId", at = @At("RETURN"))
 	private void zeta$savePersistentData(CompoundTag compound, CallbackInfoReturnable<CompoundTag> cir) {
-		if(zeta$persistentData != null)
-			compound.put("ForgeData", zeta$persistentData.copy());
+		if(zeta$persistentData != null && !zeta$persistentData.isEmpty()) {
+			CompoundTag out = cir.getReturnValue();
+			if(out.contains("ForgeData", Tag.TAG_COMPOUND))
+				out.getCompound("ForgeData").merge(zeta$persistentData);
+			else
+				out.put("ForgeData", zeta$persistentData.copy());
+		}
 	}
 
 	@Inject(method = "load", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V"))
 	private void zeta$loadPersistentData(CompoundTag compound, CallbackInfo ci) {
 		if(compound.contains("ForgeData", Tag.TAG_COMPOUND))
-			zeta$persistentData = compound.getCompound("ForgeData");
+			zeta$persistentData = compound.getCompound("ForgeData").copy();
 	}
 
 	@WrapOperation(method = "spawnAtLocation(Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/item/ItemEntity;",

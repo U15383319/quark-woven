@@ -31,14 +31,14 @@ public class SlimesToMagmaCubesModule extends ZetaModule {
 	@PlayEvent
 	public void onDeath(ZLivingDeath event) {
 		if(event.getEntity().getType() == EntityType.SLIME && event.getSource() == event.getEntity().level().damageSources().hotFloor())
-			event.getEntity().getPersistentData().putBoolean(TAG_MAGMAED, true);
+			event.getEntity().zeta$getPersistentData().putBoolean(TAG_MAGMAED, true);
 	}
 
 	public static EntityType<? extends Slime> getSlimeType(EntityType<? extends Slime> prev, Slime slime) {
 		if(!staticEnabled)
 			return prev;
 
-		if(slime.getPersistentData().getBoolean(TAG_MAGMAED))
+		if(slime.zeta$getPersistentData().getBoolean(TAG_MAGMAED))
 			return EntityType.MAGMA_CUBE;
 
 		return prev;

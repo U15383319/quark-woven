@@ -47,7 +47,7 @@ public class MagnetSystem {
 	public static @Nullable IMagnetTracker getTracker(Level level) {
 		//Todo: Replaced capability, check if it works.
 
-		return ((MagnetWorldInterface)(level)).getTracker();
+		return ((MagnetWorldInterface)(level)).quark$getMagnetTracker();
 	}
 
 	public static void tick(boolean start, Level level) {

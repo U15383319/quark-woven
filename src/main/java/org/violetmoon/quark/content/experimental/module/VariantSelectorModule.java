@@ -123,12 +123,12 @@ public class VariantSelectorModule extends ZetaModule {
 	public static String getSavedVariant(Player player) {
 		if(player.level().isClientSide)
 			return clientVariant;
-		return player.getPersistentData().getString(TAG_CURRENT_VARIANT);
+		return player.zeta$getPersistentData().getString(TAG_CURRENT_VARIANT);
 	}
 
 	public static void setSavedVariant(ServerPlayer player, @NotNull String variant) {
 		if(variant.isEmpty() || variants.isKnownVariant(variant))
-			player.getPersistentData().putString(TAG_CURRENT_VARIANT, variant);
+			player.zeta$getPersistentData().putString(TAG_CURRENT_VARIANT, variant);
 	}
 
 	@Nullable

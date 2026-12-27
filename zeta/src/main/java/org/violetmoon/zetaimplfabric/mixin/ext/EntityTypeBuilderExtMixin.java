@@ -20,7 +20,7 @@ public abstract class EntityTypeBuilderExtMixin<T extends Entity> implements IZe
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public EntityType.Builder<T> setShouldReceiveVelocityUpdates(boolean value) {
+	public EntityType.Builder<T> zeta$setShouldReceiveVelocityUpdates(boolean value) {
 		zeta$trackDeltas = value;
 		return (EntityType.Builder<T>) (Object) this;
 	}

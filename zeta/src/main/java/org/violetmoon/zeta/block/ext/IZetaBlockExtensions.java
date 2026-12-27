@@ -75,7 +75,7 @@ public interface IZetaBlockExtensions {
 			return false;
 		else if(state.getBlock() == Blocks.SLIME_BLOCK && other.getBlock() == Blocks.HONEY_BLOCK)
 			return false;
-		else return state.isStickyBlock() || other.isStickyBlock();
+		else return state.zeta$isStickyBlock() || other.zeta$isStickyBlock();
 	}
 
 	default int getFlammabilityZeta(BlockState state, BlockGetter world, BlockPos pos, Direction face) {

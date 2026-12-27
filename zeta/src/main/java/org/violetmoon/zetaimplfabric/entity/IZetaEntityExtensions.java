@@ -24,14 +24,14 @@ public interface IZetaEntityExtensions {
 	/**
 	 * Saved with the entity under "ForgeData", like on Forge, so existing data carries over.
 	 */
-	default CompoundTag getPersistentData() {
+	default CompoundTag zeta$getPersistentData() {
 		throw new AssertionError("implemented by EntityMixin");
 	}
 
 	/**
 	 * @return the list item drops are currently being captured into, or null
 	 */
-	default @Nullable Collection<ItemEntity> captureDrops() {
+	default @Nullable Collection<ItemEntity> zeta$captureDrops() {
 		throw new AssertionError("implemented by EntityMixin");
 	}
 
@@ -40,7 +40,7 @@ public interface IZetaEntityExtensions {
 	 *
 	 * @return the previous capture list
 	 */
-	default @Nullable Collection<ItemEntity> captureDrops(@Nullable Collection<ItemEntity> value) {
+	default @Nullable Collection<ItemEntity> zeta$captureDrops(@Nullable Collection<ItemEntity> value) {
 		throw new AssertionError("implemented by EntityMixin");
 	}
 
@@ -61,7 +61,7 @@ public interface IZetaEntityExtensions {
 	/**
 	 * Forge's Entity#serializeNBT: the full save tag, including the entity type id.
 	 */
-	default CompoundTag serializeNBT() {
+	default CompoundTag zeta$serializeNBT() {
 		Entity self = (Entity) this;
 		CompoundTag tag = new CompoundTag();
 		String id = self.getEncodeId();
@@ -73,7 +73,7 @@ public interface IZetaEntityExtensions {
 	/**
 	 * Forge's Entity#deserializeNBT.
 	 */
-	default void deserializeNBT(CompoundTag tag) {
+	default void zeta$deserializeNBT(CompoundTag tag) {
 		((Entity) this).load(tag);
 	}
 }

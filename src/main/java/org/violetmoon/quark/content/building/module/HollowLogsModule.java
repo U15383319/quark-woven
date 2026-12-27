@@ -77,7 +77,7 @@ public class HollowLogsModule extends ZetaModule {
 			BlockPos playerPos = player.blockPosition();
 			boolean isTrying = player.isVisuallyCrawling() ||
 					(player.isCrouching() && !player.isColliding(playerPos, player.level().getBlockState(playerPos)));
-			boolean wasTrying = player.getPersistentData().getBoolean(TAG_TRYING_TO_CRAWL);
+			boolean wasTrying = player.zeta$getPersistentData().getBoolean(TAG_TRYING_TO_CRAWL);
 
 			if(!player.isVisuallyCrawling()) {
 				if(isTrying && !wasTrying) {
@@ -95,7 +95,7 @@ public class HollowLogsModule extends ZetaModule {
 			}
 
 			if(isTrying != wasTrying)
-				player.getPersistentData().putBoolean(TAG_TRYING_TO_CRAWL, isTrying);
+				player.zeta$getPersistentData().putBoolean(TAG_TRYING_TO_CRAWL, isTrying);
 		}
 	}
 

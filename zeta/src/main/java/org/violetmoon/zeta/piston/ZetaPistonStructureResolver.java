@@ -175,7 +175,7 @@ public class ZetaPistonStructureResolver extends PistonStructureResolver {
                     state = world.getBlockState(target);
 
 					//vanilla logic
-                    if (state.isAir() ||  !(oldState.canStickTo(state) && state.canStickTo(oldState)) || !PistonBaseBlock.isPushable(state, world, target, moveDirection, false, moveDirection.getOpposite()) || target.equals(pistonPos))
+                    if (state.isAir() ||  !(oldState.zeta$canStickTo(state) && state.zeta$canStickTo(oldState)) || !PistonBaseBlock.isPushable(state, world, target, moveDirection, false, moveDirection.getOpposite()) || target.equals(pistonPos))
                         break;
 
                     if (getStickCompatibility(world, state, oldState, target, oldPos) != MoveResult.MOVE)
@@ -359,7 +359,7 @@ public class ZetaPistonStructureResolver extends PistonStructureResolver {
         if (indirect != null)
             return indirect.isEnabled() ? indirect.getStickyCondition() : null;
 
-        if (state.isStickyBlock())
+        if (state.zeta$isStickyBlock())
             return DefaultStickCondition.INSTANCE;
 
         return null;
@@ -392,7 +392,7 @@ public class ZetaPistonStructureResolver extends PistonStructureResolver {
     }
 
     private static boolean isBlockSticky(BlockState state) {
-        if (state.isStickyBlock())
+        if (state.zeta$isStickyBlock())
             return true;
 
         IIndirectConnector indirect = getIndirectStickiness(state);

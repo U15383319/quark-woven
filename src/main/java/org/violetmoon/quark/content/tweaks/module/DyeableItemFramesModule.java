@@ -51,7 +51,7 @@ public class DyeableItemFramesModule extends ZetaModule {
 				.sized(0.5F, 0.5F)
 				.clientTrackingRange(10)
 				.updateInterval(Integer.MAX_VALUE) // update interval
-				.setShouldReceiveVelocityUpdates(false)
+				.zeta$setShouldReceiveVelocityUpdates(false)
 				.build("dyed_item_frame");
 		event.getRegistry().register(entityType, "dyed_item_frame", Registries.ENTITY_TYPE);
 

@@ -49,7 +49,7 @@ public class SkullPikesModule extends ZetaModule {
 				.sized(0.5F, 0.5F)
 				.clientTrackingRange(3)
 				.updateInterval(Integer.MAX_VALUE) // update interval
-				.setShouldReceiveVelocityUpdates(false)
+				.zeta$setShouldReceiveVelocityUpdates(false)
 				.build("skull_pike");
 		Quark.ZETA.registry.register(skullPikeType, "skull_pike", Registries.ENTITY_TYPE);
 	}

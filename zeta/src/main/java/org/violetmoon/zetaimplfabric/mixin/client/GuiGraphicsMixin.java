@@ -47,18 +47,18 @@ public abstract class GuiGraphicsMixin implements IZetaGuiGraphicsExtensions {
 	 */
 	@Inject(method = "renderTooltip(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;II)V", at = @At("HEAD"), cancellable = true)
 	private void zeta$gatherTooltip(Font font, ItemStack stack, int mouseX, int mouseY, CallbackInfo ci) {
-		renderTooltip(font, Screen.getTooltipFromItem(Minecraft.getInstance(), stack), stack.getTooltipImage(), stack, mouseX, mouseY);
+		zeta$renderTooltip(font, Screen.getTooltipFromItem(Minecraft.getInstance(), stack), stack.getTooltipImage(), stack, mouseX, mouseY);
 		ci.cancel();
 	}
 
 	@Inject(method = "renderComponentTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V", at = @At("HEAD"), cancellable = true)
 	private void zeta$wrapComponentTooltip(Font font, List<Component> lines, int mouseX, int mouseY, CallbackInfo ci) {
-		renderTooltip(font, lines, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
+		zeta$renderTooltip(font, lines, Optional.empty(), ItemStack.EMPTY, mouseX, mouseY);
 		ci.cancel();
 	}
 
 	@Override
-	public void renderTooltip(Font font, List<Component> lines, Optional<TooltipComponent> image, ItemStack stack, int mouseX, int mouseY) {
+	public void zeta$renderTooltip(Font font, List<Component> lines, Optional<TooltipComponent> image, ItemStack stack, int mouseX, int mouseY) {
 		List<Either<FormattedText, TooltipComponent>> elements = new ArrayList<>();
 		for(Component line : lines)
 			elements.add(Either.left(line));

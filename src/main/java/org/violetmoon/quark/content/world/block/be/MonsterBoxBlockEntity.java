@@ -102,7 +102,7 @@ public class MonsterBoxBlockEntity extends ZetaBlockEntity {
 							double my = (level.random.nextFloat() - 0.5) * motionMultiplier;
 							double mz = (level.random.nextFloat() - 0.5) * motionMultiplier;
 							e.setDeltaMovement(mx, my, mz);
-							e.getPersistentData().putBoolean(MonsterBoxModule.TAG_MONSTER_BOX_SPAWNED, true);
+							e.zeta$getPersistentData().putBoolean(MonsterBoxModule.TAG_MONSTER_BOX_SPAWNED, true);
 						}
 					}
 				});

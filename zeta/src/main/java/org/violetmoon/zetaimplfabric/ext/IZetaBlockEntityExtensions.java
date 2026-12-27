@@ -8,11 +8,11 @@ import net.minecraft.nbt.CompoundTag;
  */
 public interface IZetaBlockEntityExtensions {
 
-	default CompoundTag serializeNBT(HolderLookup.Provider provider) {
+	default CompoundTag zeta$serializeNBT(HolderLookup.Provider provider) {
 		return ((net.minecraft.world.level.block.entity.BlockEntity) this).saveWithFullMetadata(provider);
 	}
 
-	default CompoundTag getPersistentData() {
+	default CompoundTag zeta$getPersistentData() {
 		throw new AssertionError("implemented by BlockEntityExtMixin");
 	}
 }

@@ -57,7 +57,7 @@ public class StoolsModule extends ZetaModule {
 				.sized(6F / 16F, 0.5F)
 				.clientTrackingRange(3)
 				.updateInterval(5) // update interval
-				.setShouldReceiveVelocityUpdates(false)
+				.zeta$setShouldReceiveVelocityUpdates(false)
 				.build("stool");
 		Quark.ZETA.registry.register(stoolEntity, "stool", Registries.ENTITY_TYPE);
 	}

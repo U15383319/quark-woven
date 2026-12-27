@@ -252,7 +252,7 @@ public class VariantChestsModule extends ZetaModule {
 						copy.setCount(1);
 						held.shrink(1);
 
-						horse.getPersistentData().put(DONK_CHEST, copy.save(player.level().registryAccess()));
+						horse.zeta$getPersistentData().put(DONK_CHEST, copy.save(player.level().registryAccess()));
 
 						horse.setChest(true);
 						horse.createInventory();
@@ -269,7 +269,7 @@ public class VariantChestsModule extends ZetaModule {
 	public void onDeath(ZLivingDeath event) {
 		Entity target = event.getEntity();
 		if(target instanceof AbstractChestedHorse horse) {
-			ItemStack chest = ItemStack.parseOptional(target.level().registryAccess(), horse.getPersistentData().getCompound(DONK_CHEST));
+			ItemStack chest = ItemStack.parseOptional(target.level().registryAccess(), horse.zeta$getPersistentData().getCompound(DONK_CHEST));
 			if(!chest.isEmpty() && horse.hasChest())
 				WAIT_TO_REPLACE_CHEST.set(chest);
 		}

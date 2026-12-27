@@ -215,14 +215,14 @@ public class BeaconRedirectionModule extends ZetaModule {
 			beacon.checkingBeamSections.add(currSegment);
 			beacon.lastCheckY = targetHeight + 1;
 		} else {
-			beacon.getPersistentData().putBoolean(tag, false);
+			beacon.zeta$getPersistentData().putBoolean(tag, false);
 
 			beacon.checkingBeamSections.clear();
 			beacon.lastCheckY = targetHeight;
 		}
 
-		if(!beacon.getPersistentData().getBoolean(tag) && didRedirection && !beacon.checkingBeamSections.isEmpty()) {
-			beacon.getPersistentData().putBoolean(tag, true);
+		if(!beacon.zeta$getPersistentData().getBoolean(tag) && didRedirection && !beacon.checkingBeamSections.isEmpty()) {
+			beacon.zeta$getPersistentData().putBoolean(tag, true);
 
 			int x = beaconPos.getX();
 			int y = beaconPos.getY();

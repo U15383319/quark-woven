@@ -41,6 +41,6 @@ public abstract class AbstractContainerScreenMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;II)V"))
 	private void zeta$itemTooltip(GuiGraphics guiGraphics, Font font, List<Component> lines, Optional<TooltipComponent> image, int x, int y,
 								  Operation<Void> original, @Local(ordinal = 0) ItemStack stack) {
-		guiGraphics.renderTooltip(font, lines, image, stack, x, y);
+		guiGraphics.zeta$renderTooltip(font, lines, image, stack, x, y);
 	}
 }

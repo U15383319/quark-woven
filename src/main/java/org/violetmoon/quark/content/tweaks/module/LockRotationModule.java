@@ -152,13 +152,13 @@ public class LockRotationModule extends ZetaModule {
 		if(profile == null)
 			lockProfiles.remove(uuid);
 		else {
-			boolean locked = player.getPersistentData().getBoolean(TAG_LOCKED_ONCE);
+			boolean locked = player.zeta$getPersistentData().getBoolean(TAG_LOCKED_ONCE);
 			if(!locked) {
 				Component keybind = Component.keybind("quark.keybind.lock_rotation").withStyle(ChatFormatting.AQUA);
 				Component text = Component.translatable("quark.misc.rotation_lock", keybind);
 				player.sendSystemMessage(text);
 
-				player.getPersistentData().putBoolean(TAG_LOCKED_ONCE, true);
+				player.zeta$getPersistentData().putBoolean(TAG_LOCKED_ONCE, true);
 			}
 
 			lockProfiles.put(uuid, profile);
@@ -167,8 +167,8 @@ public class LockRotationModule extends ZetaModule {
 
 	@PlayEvent
 	public void respawn(ZPlayer.Clone event) {
-		if(event.getOriginal().getPersistentData().getBoolean(TAG_LOCKED_ONCE)) {
-			event.getEntity().getPersistentData().putBoolean(TAG_LOCKED_ONCE, true);
+		if(event.getOriginal().zeta$getPersistentData().getBoolean(TAG_LOCKED_ONCE)) {
+			event.getEntity().zeta$getPersistentData().putBoolean(TAG_LOCKED_ONCE, true);
 		}
 	}
 

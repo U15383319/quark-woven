@@ -87,10 +87,9 @@ public final class FabricZEntityEvents {
 		DEATH_DROPS.get().push(new DeathDropCapture(level, drops));
 	}
 
-	public static void popDeathDropCapture() {
+	public static @Nullable Collection<ItemEntity> popDeathDropCapture() {
 		Deque<DeathDropCapture> stack = DEATH_DROPS.get();
-		if(!stack.isEmpty())
-			stack.pop();
+		return stack.isEmpty() ? null : stack.pop().drops();
 	}
 
 	public static boolean captureDeathDrop(ServerLevel level, ItemEntity item) {

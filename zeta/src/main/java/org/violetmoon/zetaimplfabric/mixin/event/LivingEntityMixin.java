@@ -42,18 +42,17 @@ public abstract class LivingEntityMixin extends Entity {
 		FabricZEntityEvents.fireLivingDeath((LivingEntity) (Object) this, source);
 	}
 
-	// NeoForge LivingDropsEvent: capture everything dropped while dropping death loot, then let listeners edit/cancel it
+	// NeoForge LivingDropsEvent: capture everything dropped via ServerLevel#addFreshEntity during dropAllDeathLoot
+	// (leaving Entity#spawnAtLocation untouched so lower-priority mixins like Porting Lib / PuzzlesLib / SophisticatedCore
+	// can capture, fire their own drop events, and flush surviving drops before our priority-1500 RETURN runs)
 	@Inject(method = "dropAllDeathLoot", at = @At("HEAD"))
 	private void zeta$startCapturingDrops(ServerLevel level, DamageSource source, CallbackInfo ci) {
-		Collection<ItemEntity> drops = new ArrayList<>();
-		captureDrops(drops);
-		FabricZEntityEvents.pushDeathDropCapture(level, drops);
+		FabricZEntityEvents.pushDeathDropCapture(level, new ArrayList<>());
 	}
 
 	@Inject(method = "dropAllDeathLoot", at = @At("RETURN"))
 	private void zeta$fireDrops(ServerLevel level, DamageSource source, CallbackInfo ci) {
-		FabricZEntityEvents.popDeathDropCapture();
-		Collection<ItemEntity> drops = captureDrops(null);
+		Collection<ItemEntity> drops = FabricZEntityEvents.popDeathDropCapture();
 		if (drops == null)
 			return;
 

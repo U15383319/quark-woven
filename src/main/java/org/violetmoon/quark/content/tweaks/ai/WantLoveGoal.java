@@ -21,7 +21,7 @@ public class WantLoveGoal extends Goal {
 
 	public static void setPetTime(TamableAnimal entity) {
 		if(PatTheDogsModule.dogsWantLove > 0){
-			entity.getPersistentData().putLong(PET_TIME, entity.level().getGameTime());
+			entity.zeta$getPersistentData().putLong(PET_TIME, entity.level().getGameTime());
 		}
 	}
 
@@ -40,7 +40,7 @@ public class WantLoveGoal extends Goal {
 		if(!entity.isTame())
 			return 0;
 
-		long lastPetAt = entity.getPersistentData().getLong(PET_TIME);
+		long lastPetAt = entity.zeta$getPersistentData().getLong(PET_TIME);
 		return entity.level().getGameTime() - lastPetAt;
 	}
 

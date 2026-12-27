@@ -13,7 +13,7 @@ public class ServerLevelMixin implements MagnetWorldInterface {
     private final IMagnetTracker tracker = new MagnetTracker((((ServerLevel)(Object)this)));
 
     @Override
-    public IMagnetTracker getTracker() {
+    public IMagnetTracker quark$getMagnetTracker() {
         return tracker;
     }
 }

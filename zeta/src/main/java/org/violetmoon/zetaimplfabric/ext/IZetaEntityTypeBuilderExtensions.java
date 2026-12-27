@@ -14,7 +14,7 @@ public interface IZetaEntityTypeBuilderExtensions<T extends Entity> {
 	/**
 	 * Forge: setShouldReceiveVelocityUpdates. Stored on the EntityType and read by EntityTypeMixin#trackDeltas.
 	 */
-	default EntityType.Builder<T> setShouldReceiveVelocityUpdates(boolean value) {
+	default EntityType.Builder<T> zeta$setShouldReceiveVelocityUpdates(boolean value) {
 		throw new AssertionError("implemented by EntityTypeBuilderMixin");
 	}
 
@@ -23,7 +23,7 @@ public interface IZetaEntityTypeBuilderExtensions<T extends Entity> {
 	 * no-op kept for source compatibility.
 	 */
 	@SuppressWarnings("unchecked")
-	default EntityType.Builder<T> setCustomClientFactory(BiFunction<Object, Level, T> factory) {
+	default EntityType.Builder<T> zeta$setCustomClientFactory(BiFunction<Object, Level, T> factory) {
 		return (EntityType.Builder<T>) this;
 	}
 }
