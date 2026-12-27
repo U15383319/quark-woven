@@ -71,7 +71,7 @@ public class ToretoiseModule extends ZetaModule {
 				.sized(2F, 1F)
 				.clientTrackingRange(8)
 				.fireImmune()
-				.setCustomClientFactory((spawnEntity, world) -> new Toretoise(toretoiseType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Toretoise(toretoiseType, world))
 				.build("toretoise");
 
 		Quark.ZETA.registry.register(toretoiseType, "toretoise", Registries.ENTITY_TYPE);

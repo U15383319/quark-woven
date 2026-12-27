@@ -10,11 +10,11 @@ public interface IZetaBlockEntityExtensions {
 	/**
 	 * Forge: BlockEntity#serializeNBT.
 	 */
-	default CompoundTag serializeNBT() {
+	default CompoundTag zeta$serializeNBT() {
 		return ((net.minecraft.world.level.block.entity.BlockEntity) this).saveWithFullMetadata();
 	}
 
-	default CompoundTag getPersistentData() {
+	default CompoundTag zeta$getPersistentData() {
 		throw new AssertionError("implemented by BlockEntityMixin");
 	}
 }

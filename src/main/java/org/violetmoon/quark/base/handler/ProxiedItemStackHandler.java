@@ -53,7 +53,7 @@ public class ProxiedItemStackHandler implements IItemHandler, IItemHandlerModifi
 	}
 
 	private void writeStack(int index, @NotNull ItemStack stack) {
-		getStackList().set(index, stack.serializeNBT());
+		getStackList().set(index, stack.zeta$serializeNBT());
 		onContentsChanged(index);
 	}
 

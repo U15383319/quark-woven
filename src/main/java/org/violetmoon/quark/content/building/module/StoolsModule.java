@@ -60,8 +60,8 @@ public class StoolsModule extends ZetaModule {
 				.sized(6F / 16F, 0.5F)
 				.clientTrackingRange(3)
 				.updateInterval(Integer.MAX_VALUE) // update interval
-				.setShouldReceiveVelocityUpdates(false)
-				.setCustomClientFactory((spawnEntity, world) -> new Stool(stoolEntity, world))
+				.zeta$setShouldReceiveVelocityUpdates(false)
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Stool(stoolEntity, world))
 				.build("stool");
 		Quark.ZETA.registry.register(stoolEntity, "stool", Registries.ENTITY_TYPE);
 	}

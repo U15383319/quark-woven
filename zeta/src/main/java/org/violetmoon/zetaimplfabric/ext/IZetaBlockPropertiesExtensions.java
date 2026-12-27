@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  */
 public interface IZetaBlockPropertiesExtensions {
 
-	default BlockBehaviour.Properties lootFrom(Supplier<? extends Block> block) {
+	default BlockBehaviour.Properties zeta$lootFrom(Supplier<? extends Block> block) {
 		throw new AssertionError("implemented by BlockPropertiesExtMixin");
 	}
 

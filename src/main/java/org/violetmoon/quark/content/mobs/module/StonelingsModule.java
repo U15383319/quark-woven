@@ -62,7 +62,7 @@ public class StonelingsModule extends ZetaModule {
 		stonelingType = EntityType.Builder.of(Stoneling::new, MobCategory.CREATURE)
 				.sized(0.5F, 0.9F)
 				.clientTrackingRange(8)
-				.setCustomClientFactory((spawnEntity, world) -> new Stoneling(stonelingType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Stoneling(stonelingType, world))
 				.build("stoneling");
 		Quark.ZETA.registry.register(stonelingType, "stoneling", Registries.ENTITY_TYPE);
 

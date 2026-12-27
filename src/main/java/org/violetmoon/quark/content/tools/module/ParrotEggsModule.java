@@ -84,7 +84,7 @@ public class ParrotEggsModule extends ZetaModule {
 				.sized(0.4F, 0.4F)
 				.clientTrackingRange(64)
 				.updateInterval(10) // update interval
-				.setCustomClientFactory((spawnEntity, world) -> new ParrotEgg(parrotEggType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new ParrotEgg(parrotEggType, world))
 				.build("parrot_egg");
 		Quark.ZETA.registry.register(parrotEggType, "parrot_egg", Registries.ENTITY_TYPE);
 
@@ -132,7 +132,7 @@ public class ParrotEggsModule extends ZetaModule {
 			}
 
 			if(!stack.isEmpty() && stack.is(feedTag)) {
-				if(e.getPersistentData().getInt(EGG_TIMER) <= 0) {
+				if(e.zeta$getPersistentData().getInt(EGG_TIMER) <= 0) {
 					if(!parrot.isTame())
 						return;
 
@@ -147,7 +147,7 @@ public class ParrotEggsModule extends ZetaModule {
 						ws.playSound(null, parrot.getX(), parrot.getY(), parrot.getZ(), SoundEvents.PARROT_EAT, SoundSource.NEUTRAL, 1.0F, 1.0F + (ws.random.nextFloat() - ws.random.nextFloat()) * 0.2F);
 
 						if(ws.random.nextDouble() < chance) {
-							parrot.getPersistentData().putInt(EGG_TIMER, eggTime);
+							parrot.zeta$getPersistentData().putInt(EGG_TIMER, eggTime);
 							ws.sendParticles(ParticleTypes.HAPPY_VILLAGER, parrot.getX(), parrot.getY(), parrot.getZ(), 10, parrot.getBbWidth(), parrot.getBbHeight(), parrot.getBbWidth(), 0);
 						} else
 							ws.sendParticles(ParticleTypes.SMOKE, parrot.getX(), parrot.getY(), parrot.getZ(), 10, parrot.getBbWidth(), parrot.getBbHeight(), parrot.getBbWidth(), 0);
@@ -163,13 +163,13 @@ public class ParrotEggsModule extends ZetaModule {
 	public void entityUpdate(ZLivingTick event) {
 		Entity e = event.getEntity();
 		if(e instanceof Parrot parrot) {
-			int time = parrot.getPersistentData().getInt(EGG_TIMER);
+			int time = parrot.zeta$getPersistentData().getInt(EGG_TIMER);
 			if(time > 0) {
 				if(time == 1) {
 					e.playSound(QuarkSounds.ENTITY_PARROT_EGG, 1.0F, (parrot.level().random.nextFloat() - parrot.level().random.nextFloat()) * 0.2F + 1.0F);
 					e.spawnAtLocation(new ItemStack(parrotEggs.get(getResultingEggColor(parrot).getId())), 0);
 				}
-				e.getPersistentData().putInt(EGG_TIMER, time - 1);
+				e.zeta$getPersistentData().putInt(EGG_TIMER, time - 1);
 			}
 		}
 	}

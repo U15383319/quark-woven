@@ -315,7 +315,7 @@ public class MagnetizedBlockBlockEntity extends BlockEntity {
 	@Override
 	@NotNull
 	public CompoundTag getUpdateTag() {
-		return writeNBTData(serializeNBT(), false);
+		return writeNBTData(zeta$serializeNBT(), false);
 	}
 
 	@Override

@@ -122,7 +122,7 @@ public class CrabsModule extends ZetaModule {
 		crabType = EntityType.Builder.<Crab>of(Crab::new, MobCategory.CREATURE)
 				.sized(0.9F, 0.5F)
 				.clientTrackingRange(8)
-				.setCustomClientFactory((spawnEntity, world) -> new Crab(crabType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Crab(crabType, world))
 				.build("crab");
 		Quark.ZETA.registry.register(crabType, "crab", Registries.ENTITY_TYPE);
 

@@ -60,8 +60,8 @@ public class TotemOfHoldingModule extends ZetaModule {
 				.sized(0.5F, 1F)
 				.updateInterval(128) // update interval
 				.fireImmune()
-				.setShouldReceiveVelocityUpdates(false)
-				.setCustomClientFactory((spawnEntity, world) -> new TotemOfHoldingEntity(totemType, world))
+				.zeta$setShouldReceiveVelocityUpdates(false)
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new TotemOfHoldingEntity(totemType, world))
 				.build("totem");
 		Quark.ZETA.registry.register(totemType, "totem", Registries.ENTITY_TYPE);
 
@@ -79,7 +79,7 @@ public class TotemOfHoldingModule extends ZetaModule {
 		Collection<ItemEntity> drops = event.getDrops();
 
 		if(!event.isCanceled() && (enableOnPK || !(event.getSource().getEntity() instanceof Player) || entity == event.getSource().getEntity())) {
-			CompoundTag data = player.getPersistentData();
+			CompoundTag data = player.zeta$getPersistentData();
 			CompoundTag persistent = data.getCompound(Player.PERSISTED_NBT_TAG);
 
 			if(!drops.isEmpty()) {
@@ -114,7 +114,7 @@ public class TotemOfHoldingModule extends ZetaModule {
 	}
 
 	public static String getTotemUUID(Player player) {
-		CompoundTag cmp = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+		CompoundTag cmp = player.zeta$getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
 		if(cmp.contains(TAG_LAST_TOTEM))
 			return cmp.getString(TAG_LAST_TOTEM);
 

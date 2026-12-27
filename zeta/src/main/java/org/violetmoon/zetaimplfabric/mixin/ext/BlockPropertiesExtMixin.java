@@ -16,7 +16,7 @@ public class BlockPropertiesExtMixin implements IZetaBlockPropertiesExtensions {
 	@Unique private @Nullable Supplier<? extends Block> zeta$lootFrom;
 
 	@Override
-	public BlockBehaviour.Properties lootFrom(Supplier<? extends Block> block) {
+	public BlockBehaviour.Properties zeta$lootFrom(Supplier<? extends Block> block) {
 		zeta$lootFrom = block;
 		return (BlockBehaviour.Properties) (Object) this;
 	}

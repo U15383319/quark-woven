@@ -56,7 +56,7 @@ public class PigLittersModule extends ZetaModule {
 
 	public static void onEat(Animal animal, ItemStack stack) {
 		if(animal instanceof Pig && canEat(stack))
-			animal.getPersistentData().putBoolean(GOLDEN_CARROT_TAG, true);
+			animal.zeta$getPersistentData().putBoolean(GOLDEN_CARROT_TAG, true);
 	}
 
 	private static int getNumberBetween(RandomSource random, int boundA, int boundB) {
@@ -89,7 +89,7 @@ public class PigLittersModule extends ZetaModule {
 	public void onEntityUpdate(ZLivingTick event) {
 		LivingEntity entity = event.getEntity();
 		if(entity instanceof Animal animal && !animal.isInLove())
-			animal.getPersistentData().remove(GOLDEN_CARROT_TAG);
+			animal.zeta$getPersistentData().remove(GOLDEN_CARROT_TAG);
 	}
 
 	@PlayEvent
@@ -104,10 +104,10 @@ public class PigLittersModule extends ZetaModule {
 					mobB instanceof Animal parentB) {
 				int litterSize = getNumberBetween(level.random, minPigLitterSize, maxPigLitterSize);
 
-				if(mobA.getPersistentData().getBoolean(GOLDEN_CARROT_TAG))
+				if(mobA.zeta$getPersistentData().getBoolean(GOLDEN_CARROT_TAG))
 					litterSize += getNumberBetween(level.random, minGoldenCarrotBoost, maxGoldenCarrotBoost);
 
-				if(mobB.getPersistentData().getBoolean(GOLDEN_CARROT_TAG))
+				if(mobB.zeta$getPersistentData().getBoolean(GOLDEN_CARROT_TAG))
 					litterSize += getNumberBetween(level.random, minGoldenCarrotBoost, maxGoldenCarrotBoost);
 
 				if(litterSize > 1) {

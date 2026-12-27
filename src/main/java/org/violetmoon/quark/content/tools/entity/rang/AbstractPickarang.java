@@ -632,7 +632,7 @@ public abstract class AbstractPickarang<T extends AbstractPickarang<T>> extends 
 		compound.putInt(TAG_BLOCKS_BROKEN, blockHitCount);
 		compound.putInt(TAG_RETURN_SLOT, slot);
 
-		compound.put(TAG_ITEM_STACK, getStack().serializeNBT());
+		compound.put(TAG_ITEM_STACK, getStack().zeta$serializeNBT());
 		if(this.ownerId != null)
 			compound.put("owner", NbtUtils.createUUID(this.ownerId));
 	}

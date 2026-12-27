@@ -34,11 +34,11 @@ public interface IZetaBlockStateExtensions {
 		return IZetaBlockExtensions.get(zeta$self()).getLightEmissionZeta(zeta$self(), level, pos);
 	}
 
-	default boolean isStickyBlock() {
+	default boolean zeta$isStickyBlock() {
 		return IZetaBlockExtensions.get(zeta$self()).isStickyBlockZeta(zeta$self());
 	}
 
-	default boolean canStickTo(BlockState other) {
+	default boolean zeta$canStickTo(BlockState other) {
 		return IZetaBlockExtensions.get(zeta$self()).canStickToZeta(zeta$self(), other);
 	}
 

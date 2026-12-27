@@ -96,11 +96,11 @@ public class PoisonPotatoUsageModule extends ZetaModule {
 	}
 
 	private boolean isEntityPoisoned(Entity e) {
-		return e.getPersistentData().getBoolean(TAG_POISONED);
+		return e.zeta$getPersistentData().getBoolean(TAG_POISONED);
 	}
 
 	private void poisonEntity(Entity e) {
-		e.getPersistentData().putBoolean(TAG_POISONED, true);
+		e.zeta$getPersistentData().putBoolean(TAG_POISONED, true);
 	}
 
 }

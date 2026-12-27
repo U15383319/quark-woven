@@ -189,7 +189,7 @@ public class PathfinderMapsModule extends ZetaModule {
 
 	@PlayEvent
 	public void livingTick(ZLivingTick event) {
-		if(event.getEntity() instanceof WanderingTrader wt && addToWanderingTraderForced && !wt.getPersistentData().getBoolean(TAG_CHECKED_FOR_PATHFINDER)) {
+		if(event.getEntity() instanceof WanderingTrader wt && addToWanderingTraderForced && !wt.zeta$getPersistentData().getBoolean(TAG_CHECKED_FOR_PATHFINDER)) {
 			boolean hasPathfinder = false;
 			MerchantOffers offers = wt.getOffers();
 
@@ -210,7 +210,7 @@ public class PathfinderMapsModule extends ZetaModule {
 				}
 			}
 
-			wt.getPersistentData().putBoolean(TAG_CHECKED_FOR_PATHFINDER, true);
+			wt.zeta$getPersistentData().putBoolean(TAG_CHECKED_FOR_PATHFINDER, true);
 		}
 	}
 

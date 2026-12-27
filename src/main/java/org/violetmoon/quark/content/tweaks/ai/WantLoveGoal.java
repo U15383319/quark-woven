@@ -18,7 +18,7 @@ public class WantLoveGoal extends Goal {
 	private static final String PET_TIME = "quark:PetTime";
 
 	public static void setPetTime(TamableAnimal entity) {
-		entity.getPersistentData().putLong(PET_TIME, entity.level().getGameTime());
+		entity.zeta$getPersistentData().putLong(PET_TIME, entity.level().getGameTime());
 	}
 
 	public static boolean canPet(TamableAnimal entity) {
@@ -36,7 +36,7 @@ public class WantLoveGoal extends Goal {
 		if(!entity.isTame())
 			return 0;
 
-		long lastPetAt = entity.getPersistentData().getLong(PET_TIME);
+		long lastPetAt = entity.zeta$getPersistentData().getLong(PET_TIME);
 		return entity.level().getGameTime() - lastPetAt;
 	}
 

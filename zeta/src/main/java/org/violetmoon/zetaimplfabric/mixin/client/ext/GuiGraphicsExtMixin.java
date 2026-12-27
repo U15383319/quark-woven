@@ -36,7 +36,7 @@ public abstract class GuiGraphicsExtMixin implements IZetaGuiGraphicsExtensions 
 	}
 
 	@Override
-	public void renderComponentTooltip(Font font, List<Component> tooltips, int mouseX, int mouseY, ItemStack stack) {
-		renderTooltip(font, tooltips, Optional.empty(), stack, mouseX, mouseY);
+	public void zeta$renderComponentTooltip(Font font, List<Component> tooltips, int mouseX, int mouseY, ItemStack stack) {
+		zeta$renderTooltip(font, tooltips, Optional.empty(), stack, mouseX, mouseY);
 	}
 }

@@ -419,7 +419,7 @@ public class Stoneling extends PathfinderMob {
 	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.addAdditionalSaveData(compound);
 
-		compound.put(TAG_CARRYING_ITEM, getCarryingItem().serializeNBT());
+		compound.put(TAG_CARRYING_ITEM, getCarryingItem().zeta$serializeNBT());
 
 		compound.putByte(TAG_VARIANT, getVariant().getIndex());
 		compound.putFloat(TAG_HOLD_ANGLE, getItemAngle());

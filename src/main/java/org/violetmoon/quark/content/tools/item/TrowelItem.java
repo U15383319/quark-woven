@@ -77,7 +77,7 @@ public class TrowelItem extends ZetaItem implements IUsageTickerOverride {
 		inventory.setItem(targetSlot, newHandItem);
 
 		if (result.consumesAction()) {
-			CompoundTag cmp = toPlaceStack.serializeNBT();
+			CompoundTag cmp = toPlaceStack.zeta$serializeNBT();
 			ItemNBTHelper.setCompound(trowel, TAG_LAST_STACK, cmp);
 
 			if(TrowelModule.maxDamage > 0)

@@ -216,11 +216,11 @@ public class TotemOfHoldingEntity extends Entity {
 		ListTag curiosList = new ListTag();
 
 		for(ItemStack stack : storedItems) {
-			list.add(stack.serializeNBT());
+			list.add(stack.zeta$serializeNBT());
 		}
 
 		for (ItemStack equipedCurio : equipedCurios) {
-			curiosList.add(equipedCurio.serializeNBT());
+			curiosList.add(equipedCurio.zeta$serializeNBT());
 		}
 
 		compound.put(TAG_ITEMS, list);

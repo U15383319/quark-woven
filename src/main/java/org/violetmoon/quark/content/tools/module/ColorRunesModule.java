@@ -165,11 +165,11 @@ public class ColorRunesModule extends ZetaModule {
 		final String tag = "quark:what_are_you_gay_or_something";
 		Player player = event.getPlayer();
 
-		boolean wasRainbow = player.getPersistentData().getBoolean(tag);
+		boolean wasRainbow = player.zeta$getPersistentData().getBoolean(tag);
 		boolean rainbow = isPlayerRainbow(player);
 
 		if(wasRainbow != rainbow) {
-			player.getPersistentData().putBoolean(tag, rainbow);
+			player.zeta$getPersistentData().putBoolean(tag, rainbow);
 			if(rainbow && player instanceof ServerPlayer sp)
 				fullRainbowTrigger.trigger(sp);
 		}

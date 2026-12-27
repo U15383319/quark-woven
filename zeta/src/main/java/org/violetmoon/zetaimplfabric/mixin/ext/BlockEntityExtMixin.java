@@ -20,7 +20,7 @@ public abstract class BlockEntityExtMixin implements IZetaBlockEntityExtensions 
 	private @Nullable CompoundTag zeta$persistentData;
 
 	@Override
-	public CompoundTag getPersistentData() {
+	public CompoundTag zeta$getPersistentData() {
 		if(zeta$persistentData == null)
 			zeta$persistentData = new CompoundTag();
 		return zeta$persistentData;
@@ -28,13 +28,18 @@ public abstract class BlockEntityExtMixin implements IZetaBlockEntityExtensions 
 
 	@Inject(method = "saveWithoutMetadata", at = @At("RETURN"))
 	private void zeta$savePersistentData(CallbackInfoReturnable<CompoundTag> cir) {
-		if(zeta$persistentData != null)
-			cir.getReturnValue().put("ForgeData", zeta$persistentData.copy());
+		if(zeta$persistentData != null && !zeta$persistentData.isEmpty()) {
+			CompoundTag out = cir.getReturnValue();
+			if(out.contains("ForgeData", Tag.TAG_COMPOUND))
+				out.getCompound("ForgeData").merge(zeta$persistentData);
+			else
+				out.put("ForgeData", zeta$persistentData.copy());
+		}
 	}
 
 	@Inject(method = "load", at = @At("HEAD"))
 	private void zeta$loadPersistentData(CompoundTag tag, CallbackInfo ci) {
 		if(tag.contains("ForgeData", Tag.TAG_COMPOUND))
-			zeta$persistentData = tag.getCompound("ForgeData");
+			zeta$persistentData = tag.getCompound("ForgeData").copy();
 	}
 }

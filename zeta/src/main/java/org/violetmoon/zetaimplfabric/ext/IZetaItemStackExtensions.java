@@ -14,7 +14,7 @@ public interface IZetaItemStackExtensions {
 	/**
 	 * Forge: ItemStack#serializeNBT, which is just save() into a fresh tag.
 	 */
-	default CompoundTag serializeNBT() {
+	default CompoundTag zeta$serializeNBT() {
 		return ((ItemStack) this).save(new CompoundTag());
 	}
 

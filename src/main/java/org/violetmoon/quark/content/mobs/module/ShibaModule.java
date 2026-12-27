@@ -52,7 +52,7 @@ public class ShibaModule extends ZetaModule {
 		shibaType = EntityType.Builder.of(Shiba::new, MobCategory.CREATURE)
 				.sized(0.8F, 0.8F)
 				.clientTrackingRange(8)
-				.setCustomClientFactory((spawnEntity, world) -> new Shiba(shibaType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Shiba(shibaType, world))
 				.build("shiba");
 		Quark.ZETA.registry.register(shibaType, "shiba", Registries.ENTITY_TYPE);
 

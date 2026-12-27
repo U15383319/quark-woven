@@ -420,11 +420,11 @@ public class ExpandedItemInteractionsModule extends ZetaModule {
 					if(enableLavaInteraction && canTrashItem(underStack, held, under, mc.player)) {
 						guiGraphics.renderComponentTooltip(mc.font, List.of(Component.translatable("quark.misc.trash_item").withStyle(ChatFormatting.RED)), x, y);
 					} else if(enableShulkerBoxInteraction && tryAddToShulkerBox(mc.player, underStack, held, under, true, true, true) != null) {
-						guiGraphics.renderComponentTooltip(mc.font, List.of(Component.translatable(
+						guiGraphics.zeta$renderComponentTooltip(mc.font, List.of(Component.translatable(
 								SimilarBlockTypeHandler.isShulkerBox(held) ? "quark.misc.merge_shulker_box" : "quark.misc.insert_shulker_box"
 						).withStyle(ChatFormatting.YELLOW)), x, y, underStack);
 					} else if(enableShulkerBoxInteraction && SimilarBlockTypeHandler.isShulkerBox(underStack)) {
-						guiGraphics.renderComponentTooltip(mc.font, Screen.getTooltipFromItem(mc, underStack), x, y, underStack);
+						guiGraphics.zeta$renderComponentTooltip(mc.font, Screen.getTooltipFromItem(mc, underStack), x, y, underStack);
 					}
 
 				}

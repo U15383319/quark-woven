@@ -73,7 +73,7 @@ public class FoxhoundModule extends ZetaModule {
 				.sized(0.8F, 0.8F)
 				.clientTrackingRange(8)
 				.fireImmune()
-				.setCustomClientFactory((spawnEntity, world) -> new Foxhound(foxhoundType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Foxhound(foxhoundType, world))
 				.build("foxhound");
 		Quark.ZETA.registry.register(foxhoundType, "foxhound", Registries.ENTITY_TYPE);
 

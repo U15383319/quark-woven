@@ -90,7 +90,7 @@ public class WraithModule extends ZetaModule {
 				.sized(0.6F, 1.95F)
 				.clientTrackingRange(8)
 				.fireImmune()
-				.setCustomClientFactory((spawnEntity, world) -> new Wraith(wraithType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Wraith(wraithType, world))
 				.build("wraith");
 		Quark.ZETA.registry.register(wraithType, "wraith", Registries.ENTITY_TYPE);
 
@@ -99,7 +99,7 @@ public class WraithModule extends ZetaModule {
 				.clientTrackingRange(4)
 				.updateInterval(10) // update frequency
 				.fireImmune()
-				.setCustomClientFactory((spawnEntity, world) -> new SoulBead(soulBeadType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new SoulBead(soulBeadType, world))
 				.build("soul_bead");
 		event.getRegistry().register(soulBeadType, "soul_bead", Registries.ENTITY_TYPE);
 

@@ -67,7 +67,7 @@ public class VillagerRerollingReworkModule extends ZetaModule {
 	public void assignSeedIfUnassigned(ZLivingTick event) {
 		LivingEntity entity = event.getEntity();
 		if(canUseSeededRandom(entity)) {
-			CompoundTag persistent = entity.getPersistentData();
+			CompoundTag persistent = entity.zeta$getPersistentData();
 
 			if(!persistent.contains(TAG_VILLAGER_SEED, Tag.TAG_LONG))
 				persistent.putLong(TAG_VILLAGER_SEED, entity.getRandom().nextLong());
@@ -79,21 +79,21 @@ public class VillagerRerollingReworkModule extends ZetaModule {
 		LivingEntity original = event.getEntity();
 		LivingEntity outcome = event.getOutcome();
 		if(canUseSeededRandom(original) || canUseSeededRandom(outcome)) {
-			CompoundTag persistent = original.getPersistentData();
+			CompoundTag persistent = original.zeta$getPersistentData();
 			if(persistent.contains(TAG_VILLAGER_SEED, Tag.TAG_LONG))
-				outcome.getPersistentData().putLong(TAG_VILLAGER_SEED, persistent.getLong(TAG_VILLAGER_SEED));
+				outcome.zeta$getPersistentData().putLong(TAG_VILLAGER_SEED, persistent.getLong(TAG_VILLAGER_SEED));
 		}
 	}
 
 	public static void clearRerolls(Villager villager) {
-		villager.getPersistentData().remove(TAG_ITEMS_REROLLED_TODAY);
+		villager.zeta$getPersistentData().remove(TAG_ITEMS_REROLLED_TODAY);
 	}
 
 	public static void attemptToReroll(Villager villager) {
 		if(!staticEnabled || maximumRestocksPerDay == 0 || chanceToRerollWhenRestocking == 0)
 			return;
 
-		int restocks = villager.getPersistentData().getInt(TAG_ITEMS_REROLLED_TODAY);
+		int restocks = villager.zeta$getPersistentData().getInt(TAG_ITEMS_REROLLED_TODAY);
 		if(restocks >= maximumRestocksPerDay && maximumRestocksPerDay > 0)
 			return;
 
@@ -132,7 +132,7 @@ public class VillagerRerollingReworkModule extends ZetaModule {
 		}
 
 		if(maximumRestocksPerDay > 0)
-			villager.getPersistentData().putInt(TAG_ITEMS_REROLLED_TODAY, restocks);
+			villager.zeta$getPersistentData().putInt(TAG_ITEMS_REROLLED_TODAY, restocks);
 	}
 
 	public static MerchantOffer attemptToReroll(Villager villager, MerchantOffer original) {
@@ -171,7 +171,7 @@ public class VillagerRerollingReworkModule extends ZetaModule {
 	}
 
 	public static RandomSource seededRandomForVillager(AbstractVillager villager) {
-		long seed = villager.getPersistentData().getLong(TAG_VILLAGER_SEED);
+		long seed = villager.zeta$getPersistentData().getLong(TAG_VILLAGER_SEED);
 
 		return RandomSource.create(seed);
 	}

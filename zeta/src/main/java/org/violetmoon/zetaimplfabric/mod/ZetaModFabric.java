@@ -53,8 +53,8 @@ public class ZetaModFabric implements ModInitializer {
 		// Forge copies the PlayerPersisted sub-tag of the persistent data when a player respawns or leaves the end
 		ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
 			String key = IZetaEntityExtensions.PERSISTED_NBT_TAG;
-			if(oldPlayer.getPersistentData().contains(key))
-				newPlayer.getPersistentData().put(key, oldPlayer.getPersistentData().getCompound(key).copy());
+			if(oldPlayer.zeta$getPersistentData().contains(key))
+				newPlayer.zeta$getPersistentData().put(key, oldPlayer.zeta$getPersistentData().getCompound(key).copy());
 		});
 
 		// ZLoadComplete: the client fires it from MinecraftMixin, after every mod has initialized

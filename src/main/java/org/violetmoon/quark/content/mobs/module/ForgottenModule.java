@@ -57,7 +57,7 @@ public class ForgottenModule extends ZetaModule {
 		forgottenType = EntityType.Builder.of(Forgotten::new, MobCategory.MONSTER)
 				.sized(0.7F, 2.4F)
 				.clientTrackingRange(8)
-				.setCustomClientFactory((spawnEntity, world) -> new Forgotten(forgottenType, world))
+				.zeta$setCustomClientFactory((spawnEntity, world) -> new Forgotten(forgottenType, world))
 				.build("forgotten");
 
 		Quark.ZETA.registry.register(forgottenType, "forgotten", Registries.ENTITY_TYPE);

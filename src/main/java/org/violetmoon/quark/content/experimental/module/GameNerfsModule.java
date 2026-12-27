@@ -252,7 +252,7 @@ public class GameNerfsModule extends ZetaModule {
 
 	@PlayEvent
 	public void onTick(ZLivingTick event) {
-		if(nerfVillagerDiscount && event.getEntity().getType() == EntityType.ZOMBIE_VILLAGER && !event.getEntity().getPersistentData().contains(TAG_TRADES_ADJUSTED)) {
+		if(nerfVillagerDiscount && event.getEntity().getType() == EntityType.ZOMBIE_VILLAGER && !event.getEntity().zeta$getPersistentData().contains(TAG_TRADES_ADJUSTED)) {
 			ZombieVillager zombie = (ZombieVillager) event.getEntity();
 
 			Tag gossipsNbt = zombie.gossips;
@@ -268,7 +268,7 @@ public class GameNerfsModule extends ZetaModule {
 
 			zombie.gossips = manager.store(NbtOps.INSTANCE);
 
-			zombie.getPersistentData().putBoolean(TAG_TRADES_ADJUSTED, true);
+			zombie.zeta$getPersistentData().putBoolean(TAG_TRADES_ADJUSTED, true);
 		}
 	}
 
