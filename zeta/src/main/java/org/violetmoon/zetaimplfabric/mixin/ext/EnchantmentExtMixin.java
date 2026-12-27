@@ -10,7 +10,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 public abstract class EnchantmentExtMixin implements IZetaEnchantmentExtensions {
 
 	@Override
-	public boolean canApplyAtEnchantingTable(ItemStack stack) {
+	public boolean zeta$canApplyAtEnchantingTable(ItemStack stack) {
 		return ((Enchantment) (Object) this).canEnchant(stack);
 	}
 }

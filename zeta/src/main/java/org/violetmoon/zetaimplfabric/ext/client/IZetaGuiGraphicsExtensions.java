@@ -17,7 +17,7 @@ public interface IZetaGuiGraphicsExtensions {
 	/**
 	 * Forge: drawString with float coordinates.
 	 */
-	default int drawString(Font font, @Nullable String text, float x, float y, int color, boolean dropShadow) {
+	default int zeta$drawString(Font font, @Nullable String text, float x, float y, int color, boolean dropShadow) {
 		throw new AssertionError("implemented by GuiGraphicsExtMixin");
 	}
 

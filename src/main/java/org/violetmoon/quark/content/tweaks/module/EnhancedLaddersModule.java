@@ -205,7 +205,7 @@ public class EnhancedLaddersModule extends ZetaModule {
 						player.getXRot() > 70 &&
 						!player.jumping &&
 						!player.getAbilities().flying &&
-						player.level().getBlockState(downPos).isLadder(player.level(), downPos, player)) {
+						player.level().getBlockState(downPos).zeta$isLadder(player.level(), downPos, player)) {
 
 					Vec3 move = new Vec3(0, fallSpeed, 0);
 					AABB target = player.getBoundingBox().move(move);

@@ -27,7 +27,7 @@ public abstract class GuiGraphicsExtMixin implements IZetaGuiGraphicsExtensions 
 	protected abstract void flushIfUnmanaged();
 
 	@Override
-	public int drawString(Font font, @Nullable String text, float x, float y, int color, boolean dropShadow) {
+	public int zeta$drawString(Font font, @Nullable String text, float x, float y, int color, boolean dropShadow) {
 		if(text == null)
 			return 0;
 		int width = font.drawInBatch(text, x, y, color, dropShadow, pose.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, 15728880, font.isBidirectional());

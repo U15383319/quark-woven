@@ -736,6 +736,17 @@ public class Quark121Tests implements FabricGameTest {
 		assertNoMethod(helper, BlockEntity.class, "serializeNBT");
 		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "isStickyBlock");
 		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "canStickTo");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "getEnchantPowerBonus");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "isLadder");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "isScaffolding");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "getBeaconColorMultiplier");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "isFlammable");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "getFlammability");
+		assertNoMethod(helper, BlockBehaviour.BlockStateBase.class, "getFireSpreadSpeed");
+		assertNoMethod(helper, Block.class, "getPistonPushReaction");
+		assertNoMethod(helper, Block.class, "canHarvestBlock");
+		assertNoMethod(helper, Enchantment.class, "canApplyAtEnchantingTable");
+		assertNoMethod(helper, Enchantment.class, "isAllowedOnBooks");
 		assertNoMethod(helper, BlockBehaviour.Properties.class, "lootFrom");
 		assertNoMethod(helper, EntityType.Builder.class, "setShouldReceiveVelocityUpdates");
 		assertNoMethod(helper, ServerLevel.class, "getTracker");

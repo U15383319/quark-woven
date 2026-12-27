@@ -18,7 +18,7 @@ public class BlockPropertyUtil {
         p.offsetType(BlockBehaviour.OffsetType.NONE);
         //default function. not optimal
         p.isValidSpawn( (blockState, blockGetter, pos, entityType) ->
-                blockState.isFaceSturdy(blockGetter, pos, Direction.UP) && blockState.getLightEmission(blockGetter, pos) < 14);
+                blockState.isFaceSturdy(blockGetter, pos, Direction.UP) && blockState.zeta$getLightEmission(blockGetter, pos) < 14);
         p.mapColor(blockBehaviour.defaultMapColor());
         p.emissiveRendering((blockState, blockGetter, blockPos) -> false);
         return p;

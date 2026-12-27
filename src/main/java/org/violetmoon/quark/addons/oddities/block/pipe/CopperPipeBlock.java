@@ -76,7 +76,7 @@ public class CopperPipeBlock extends BasePipeBlock implements SimpleWaterloggedB
 					if(newBe != null) newBe.loadWithComponents(cmp, worldIn.registryAccess());
 				}
 
-				SoundType type = Blocks.GLASS.defaultBlockState().getSoundType(worldIn, pos, player);
+				SoundType type = Blocks.GLASS.defaultBlockState().zeta$getSoundType(worldIn, pos, player);
 				SoundEvent sound = type.getPlaceSound();
 				worldIn.playSound(player, pos, sound, SoundSource.BLOCKS, (type.getVolume() + 1.0F) / 2.0F, type.getPitch() * 0.8F);
 

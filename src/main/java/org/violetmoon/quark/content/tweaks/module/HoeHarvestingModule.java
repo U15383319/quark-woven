@@ -93,7 +93,7 @@ public class HoeHarvestingModule extends ZetaModule {
 							brokeNonInstant = true;
 						
 						block.playerWillDestroy(level, pos, state, player);
-						if(block.canHarvestBlock(state, world, pos, player))
+						if(block.zeta$canHarvestBlock(state, world, pos, player))
 							block.playerDestroy(level, player, pos, state, world.getBlockEntity(pos), stack);
 						
 						world.destroyBlock(pos, false);

@@ -24,7 +24,7 @@ public abstract class BlockStateBaseExtMixin implements IZetaBlockStateExtension
 	// Forge: the block can decide its push reaction per state
 	@Inject(method = "getPistonPushReaction", at = @At("HEAD"), cancellable = true)
 	private void zeta$pushReaction(CallbackInfoReturnable<PushReaction> cir) {
-		PushReaction reaction = getBlock().getPistonPushReaction(asState());
+		PushReaction reaction = getBlock().zeta$getPistonPushReaction(asState());
 		if(reaction != null)
 			cir.setReturnValue(reaction);
 	}

@@ -22,15 +22,15 @@ public interface IZetaBlockStateExtensions {
 		return (BlockState) this;
 	}
 
-	default float getEnchantPowerBonus(LevelReader level, BlockPos pos) {
+	default float zeta$getEnchantPowerBonus(LevelReader level, BlockPos pos) {
 		return IZetaBlockExtensions.get(zeta$self()).getEnchantPowerBonusZeta(zeta$self(), level, pos);
 	}
 
-	default SoundType getSoundType(LevelReader level, BlockPos pos, @Nullable Entity entity) {
+	default SoundType zeta$getSoundType(LevelReader level, BlockPos pos, @Nullable Entity entity) {
 		return IZetaBlockExtensions.get(zeta$self()).getSoundTypeZeta(zeta$self(), level, pos, entity);
 	}
 
-	default int getLightEmission(BlockGetter level, BlockPos pos) {
+	default int zeta$getLightEmission(BlockGetter level, BlockPos pos) {
 		return IZetaBlockExtensions.get(zeta$self()).getLightEmissionZeta(zeta$self(), level, pos);
 	}
 
@@ -42,27 +42,27 @@ public interface IZetaBlockStateExtensions {
 		return IZetaBlockExtensions.get(zeta$self()).canStickToZeta(zeta$self(), other);
 	}
 
-	default boolean isLadder(LevelReader level, BlockPos pos, LivingEntity entity) {
+	default boolean zeta$isLadder(LevelReader level, BlockPos pos, LivingEntity entity) {
 		return IZetaBlockExtensions.get(zeta$self()).isLadderZeta(zeta$self(), level, pos, entity);
 	}
 
-	default boolean isScaffolding(LivingEntity entity) {
+	default boolean zeta$isScaffolding(LivingEntity entity) {
 		return IZetaBlockExtensions.get(zeta$self()).isScaffoldingZeta(zeta$self(), entity.level(), entity.blockPosition(), entity);
 	}
 
-	default @Nullable Integer getBeaconColorMultiplier(LevelReader level, BlockPos pos, BlockPos beaconPos) {
+	default @Nullable Integer zeta$getBeaconColorMultiplier(LevelReader level, BlockPos pos, BlockPos beaconPos) {
 		return IZetaBlockExtensions.get(zeta$self()).getBeaconColorMultiplierZeta(zeta$self(), level, pos, beaconPos);
 	}
 
-	default boolean isFlammable(BlockGetter level, BlockPos pos, Direction face) {
+	default boolean zeta$isFlammable(BlockGetter level, BlockPos pos, Direction face) {
 		return IZetaBlockExtensions.get(zeta$self()).isFlammableZeta(zeta$self(), level, pos, face);
 	}
 
-	default int getFlammability(BlockGetter level, BlockPos pos, Direction face) {
+	default int zeta$getFlammability(BlockGetter level, BlockPos pos, Direction face) {
 		return IZetaBlockExtensions.get(zeta$self()).getFlammabilityZeta(zeta$self(), level, pos, face);
 	}
 
-	default int getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face) {
+	default int zeta$getFireSpreadSpeed(BlockGetter level, BlockPos pos, Direction face) {
 		return IZetaBlockExtensions.get(zeta$self()).getFireSpreadSpeedZeta(zeta$self(), level, pos, face);
 	}
 }
