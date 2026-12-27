@@ -17,6 +17,7 @@ import org.violetmoon.zeta.item.ext.IZetaItemExtensions;
 import org.violetmoon.zetaimplfabric.event.FabricZetaEvents;
 import org.violetmoon.zetaimplfabric.ext.ZetaHooks;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
@@ -47,22 +48,27 @@ public class ItemStackHookMixin {
 		return ext != null ? ext.damageItemZeta(self, amount, entity, item -> entity.onEquippedItemBroken(item, slot)) : amount;
 	}
 
-	@Inject(method = "addAttributeTooltips", at = @At("HEAD"), cancellable = true)
-	private void zeta$skipAttrTooltipsHead(Consumer<Component> tooltipAdder, @Nullable Player player, CallbackInfo ci) {
-		if (!FabricZetaEvents.hasPlayListeners(ZSkipAttributeTooltip.class))
-			return;
-		SkipAttributeTooltip event = new SkipAttributeTooltip();
-		FabricZetaEvents.firePlay(event, ZSkipAttributeTooltip.class);
-		if (event.getSkipAll()) {
-			ci.cancel();
+	@WrapMethod(method = "addAttributeTooltips")
+	private void zeta$skipAttrTooltips(Consumer<Component> tooltipAdder, @Nullable Player player, Operation<Void> original) {
+		if (!FabricZetaEvents.hasPlayListeners(ZSkipAttributeTooltip.class)) {
+			original.call(tooltipAdder, player);
 			return;
 		}
-		ZETA_SKIP_ATTR.set(event);
-	}
+		SkipAttributeTooltip event = new SkipAttributeTooltip();
+		FabricZetaEvents.firePlay(event, ZSkipAttributeTooltip.class);
+		if (event.getSkipAll())
+			return;
 
-	@Inject(method = "addAttributeTooltips", at = @At("RETURN"))
-	private void zeta$skipAttrTooltipsReturn(Consumer<Component> tooltipAdder, @Nullable Player player, CallbackInfo ci) {
-		ZETA_SKIP_ATTR.remove();
+		SkipAttributeTooltip prev = ZETA_SKIP_ATTR.get();
+		ZETA_SKIP_ATTR.set(event);
+		try {
+			original.call(tooltipAdder, player);
+		} finally {
+			if (prev == null)
+				ZETA_SKIP_ATTR.remove();
+			else
+				ZETA_SKIP_ATTR.set(prev);
+		}
 	}
 
 	@WrapOperation(method = "addAttributeTooltips", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Ljava/util/function/BiConsumer;)V"))

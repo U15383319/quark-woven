@@ -5,8 +5,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.violetmoon.zetaimplfabric.event.play.FabricZWorldEvents;
+
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -30,13 +31,16 @@ public abstract class AbstractFurnaceBlockEntityMixin {
 		this.recipeType = recipeType;
 	}
 
-	@Inject(method = "getBurnDuration", at = @At("HEAD"), cancellable = true)
-	private void zeta$burnDuration(ItemStack fuel, CallbackInfoReturnable<Integer> cir) {
-		cir.setReturnValue(FabricZWorldEvents.getBurnTime(fuel, recipeType));
+	@ModifyReturnValue(method = "getBurnDuration", at = @At("RETURN"))
+	private int zeta$burnDuration(int original, ItemStack fuel) {
+		return FabricZWorldEvents.getBurnTime(fuel, recipeType, original);
 	}
 
-	@Inject(method = "isFuel", at = @At("HEAD"), cancellable = true)
-	private static void zeta$isFuel(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-		cir.setReturnValue(FabricZWorldEvents.getBurnTime(stack, null) > 0);
+	@ModifyReturnValue(method = "isFuel", at = @At("RETURN"))
+	private static boolean zeta$isFuel(boolean original, ItemStack stack) {
+		if (stack.isEmpty())
+			return false;
+		int vanilla = original ? Math.max(1, AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 1)) : 0;
+		return FabricZWorldEvents.getBurnTime(stack, null, vanilla) > 0;
 	}
 }
