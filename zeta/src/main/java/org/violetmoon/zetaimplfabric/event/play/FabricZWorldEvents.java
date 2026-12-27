@@ -24,6 +24,7 @@ import org.violetmoon.zeta.item.ext.IZetaItemExtensions;
 import org.violetmoon.zeta.util.ToolAction;
 import org.violetmoon.zetaimplfabric.event.FabricZEvent;
 import org.violetmoon.zetaimplfabric.event.FabricZetaEvents;
+import org.violetmoon.zetaimplfabric.ext.ZetaHooks;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -137,10 +138,15 @@ public final class FabricZWorldEvents {
 	public static int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType) {
 		if(stack.isEmpty())
 			return 0;
+		return getBurnTime(stack, recipeType, AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 0));
+	}
 
-		int base = stack.getItem() instanceof IZetaItemExtensions ext
-			? ext.getBurnTimeZeta(stack, recipeType)
-			: AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 0);
+	public static int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType, int originalBurnTime) {
+		if(stack.isEmpty())
+			return 0;
+
+		IZetaItemExtensions ext = ZetaHooks.item(stack, "getBurnTimeZeta");
+		int base = ext != null ? ext.getBurnTimeZeta(stack, recipeType) : originalBurnTime;
 		return fireFuelBurnTime(stack, base);
 	}
 
