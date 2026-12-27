@@ -298,7 +298,7 @@ public class EmotesModule extends ZetaModule {
 				RenderSystem.enableBlend();
 
 				String name = I18n.get(emote.desc.getTranslationKey());
-				guiGraphics.drawString(mc.font, name, res.getGuiScaledWidth() / 2f - mc.font.width(name) / 2f, y + 34, 0xFFFFFF + (((int) (transparency * 255F)) << 24), true);
+				guiGraphics.zeta$drawString(mc.font, name, res.getGuiScaledWidth() / 2f - mc.font.width(name) / 2f, y + 34, 0xFFFFFF + (((int) (transparency * 255F)) << 24), true);
 				stack.popPose();
 			}
 		}

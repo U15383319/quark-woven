@@ -17,21 +17,21 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public interface IZetaBlockExtras {
 
-	default SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+	default SoundType zeta$getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
 		return IZetaBlockExtensions.get(state).getSoundTypeZeta(state, level, pos, entity);
 	}
 
 	/**
 	 * Forge: IForgeBlock#getPistonPushReaction; null means "use the block properties". Read by BlockStateBaseExtMixin.
 	 */
-	default @Nullable PushReaction getPistonPushReaction(BlockState state) {
+	default @Nullable PushReaction zeta$getPistonPushReaction(BlockState state) {
 		return null;
 	}
 
 	/**
 	 * Forge's default: ForgeHooks#isCorrectToolForDrops.
 	 */
-	default boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+	default boolean zeta$canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
 		return !state.requiresCorrectToolForDrops() || player.hasCorrectToolForDrops(state);
 	}
 }

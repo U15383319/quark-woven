@@ -313,7 +313,7 @@ public class MatrixEnchantingTableBlockEntity extends AbstractEnchantingTableBlo
 			}
 		}
 
-		return state.getEnchantPowerBonus(world, pos);
+		return state.zeta$getEnchantPowerBonus(world, pos);
 	}
 
 	@Override
@@ -391,7 +391,7 @@ public class MatrixEnchantingTableBlockEntity extends AbstractEnchantingTableBlo
 					BlockState below = world.getBlockState(posBelow);
 					if(below.is(BlockTags.SOUL_FIRE_BASE_BLOCKS))
 						return INVERTED_INSTANCE;
-					else if(below.getEnchantPowerBonus(world, posBelow) > 0) {
+					else if(below.zeta$getEnchantPowerBonus(world, posBelow) > 0) {
 						posBelow = posBelow.below();
 						below = world.getBlockState(posBelow);
 						if(below.is(BlockTags.SOUL_FIRE_BASE_BLOCKS))

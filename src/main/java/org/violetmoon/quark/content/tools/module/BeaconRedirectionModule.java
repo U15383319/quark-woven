@@ -127,7 +127,7 @@ public class BeaconRedirectionModule extends ZetaModule {
 
 			BlockState blockstate = world.getBlockState(currPos);
 			Block block = blockstate.getBlock();
-			float[] targetColor = blockstate.getBeaconColorMultiplier(world, currPos, beaconPos);
+			float[] targetColor = blockstate.zeta$getBeaconColorMultiplier(world, currPos, beaconPos);
 			float targetAlpha = -1;
 
 			if(allowTintedGlassTransparency) {

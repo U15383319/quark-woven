@@ -8,7 +8,7 @@
 ### Fixes
 - **Porting Lib & Mixin Compatibility:**
   - **Zeta Woven:** fixed a conflict with Porting Lib (`porting_lib_entity`) where both mods injected an unprefixed `Entity#captureDrops` method, causing mob and player death drops to vanish completely when Porting Lib was installed. Server-side death-drop capture now relies solely on `DEATH_DROPS` (`ServerLevelMixin`) so Porting Lib / PuzzlesLib / SophisticatedCore drop events run first and flush cleanly into `ZLivingDrops`.
-  - **Zeta Woven / Quark Woven:** prefixed injected vanilla extension methods that collided with Porting Lib or backed private `@Unique` state (`zeta$captureDrops`, `zeta$getPersistentData`, `zeta$serializeNBT`, `zeta$deserializeNBT`, `zeta$isStickyBlock`, `zeta$canStickTo`, `zeta$lootFrom`, `zeta$setShouldReceiveVelocityUpdates`, `zeta$setCustomClientFactory`, `zeta$renderComponentTooltip`, and `zeta$renderTooltip`).
+  - **Zeta Woven / Quark Woven:** prefixed injected vanilla extension methods that collided with Porting Lib, implemented interface `default` hooks on `Block`/`BlockStateBase`/`Enchantment`, or backed private `@Unique` state (`zeta$captureDrops`, `zeta$getPersistentData`, `zeta$serializeNBT`, `zeta$deserializeNBT`, `IZetaBlockStateExtensions` / `IZetaBlockExtras` / `IZetaEnchantmentExtensions` / `IZetaGuiGraphicsExtensions` methods, `zeta$lootFrom`, `zeta$setShouldReceiveVelocityUpdates`, and `zeta$setCustomClientFactory`).
   - **Zeta Woven:** merged `Entity` and `BlockEntity` persistent data into existing `"ForgeData"` NBT tags on save (and copied on load) instead of overwriting them, preventing key loss alongside Porting Lib and other mods.
 
 ## Quark Woven 4.0.463.5+1.20.1 / Zeta Woven 1.0.30.5+1.20.1

@@ -48,7 +48,7 @@ public class CloudBlock extends ZetaBlock implements EntityBlock {
 
 	@NotNull
 	@Override
-	public PushReaction getPistonPushReaction(@NotNull BlockState state) {
+	public PushReaction zeta$getPistonPushReaction(@NotNull BlockState state) {
 		return PushReaction.BLOCK;
 	}
 

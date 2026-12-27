@@ -116,7 +116,7 @@ public class RGBClientDefinition implements ClientDefinitionExt<SectionDefinitio
 					//draw the current value
 					String displayVal = String.format(Locale.ROOT, "%.2f", getValue());
 					int valueColor = changes.isDirty(binding) ? ChatFormatting.GOLD.getColor() : 0xFFFFFF;
-					guiGraphics.drawString(font, displayVal, x + (float) (getWidth() / 2 - font.width(displayVal) / 2), y + 6, valueColor, true);
+					guiGraphics.zeta$drawString(font, displayVal, x + (float) (getWidth() / 2 - font.width(displayVal) / 2), y + 6, valueColor, true);
 
 					//draw a label
 					guiGraphics.drawString(font, label, x - 20, y + 5, labelColor, true);

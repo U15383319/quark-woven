@@ -157,7 +157,7 @@ public class MatrixEnchantingTableBlock extends EnchantmentTableBlock implements
 							}
 						}
 
-						if(state.getEnchantPowerBonus(worldIn, blockpos) > 0) {
+						if(state.zeta$getEnchantPowerBonus(worldIn, blockpos) > 0) {
 							worldIn.addParticle(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 2.0, pos.getZ() + 0.5, i + rand.nextFloat() - 0.5, k - rand.nextFloat() - 1.0, j + rand.nextFloat() - 0.5);
 						}
 					}

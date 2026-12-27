@@ -134,7 +134,7 @@ public class HotbarChangerModule extends ZetaModule {
 
 				draw = ChatFormatting.BOLD + draw;
 
-				guiGraphics.drawString(mc.font, draw, xStart - mc.font.width(draw) - 2, yStart + i * 21 + 7, 0xFFFFFF, true);
+				guiGraphics.zeta$drawString(mc.font, draw, xStart - mc.font.width(draw) - 2, yStart + i * 21 + 7, 0xFFFFFF, true);
 			}
 
 			for(int i = 0; i < 27; i++) {

@@ -371,10 +371,10 @@ public class CameraModule extends ZetaModule {
 				guiGraphics.drawString(mc.font, text, left, top + 48, 0xFFFFFF, true);
 
 				text = ChatFormatting.AQUA + I18n.get("quark.camera.header");
-				guiGraphics.drawString(mc.font, text, (float) (twidth / 2 - mc.font.width(text) / 2), 6, 0xFFFFFF, true);
+				guiGraphics.zeta$drawString(mc.font, text, (float) (twidth / 2 - mc.font.width(text) / 2), 6, 0xFFFFFF, true);
 
 				text = I18n.get("quark.camera.info", Component.keybind("quark.keybind.camera_mode").getString());
-				guiGraphics.drawString(mc.font, text, (float) (twidth / 2 - mc.font.width(text) / 2), 16, 0xFFFFFF, true);
+				guiGraphics.zeta$drawString(mc.font, text, (float) (twidth / 2 - mc.font.width(text) / 2), 16, 0xFFFFFF, true);
 
 				ResourceLocation CAMERA_TEXTURE = new ResourceLocation(Quark.MOD_ID, "textures/misc/camera.png");
 				RenderSystem.setShader(GameRenderer::getPositionTexShader);
