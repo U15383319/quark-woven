@@ -11,6 +11,8 @@
   - **Zeta Woven / Quark Woven:** prefixed injected vanilla extension methods that collided with Porting Lib, implemented interface `default` hooks on `Block`/`BlockStateBase`/`Enchantment`, or backed private `@Unique` state (`zeta$captureDrops`, `zeta$getPersistentData`, `zeta$serializeNBT`, `zeta$deserializeNBT`, `IZetaBlockStateExtensions` / `IZetaBlockExtras` / `IZetaEnchantmentExtensions` / `IZetaGuiGraphicsExtensions` methods, `zeta$lootFrom`, `zeta$setShouldReceiveVelocityUpdates`, `zeta$setCustomClientFactory`, and `quark$getMagnetTracker`).
   - **Zeta Woven:** merged `Entity` and `BlockEntity` persistent data into existing `"ForgeData"` NBT tags on save (and copied on load) instead of overwriting them, preventing key loss alongside Porting Lib and other mods.
   - **Zeta Woven:** replaced `@Redirect` in `HumanoidArmorLayerMixin` with `@WrapOperation`, switched `AbstractFurnaceBlockEntityMixin` from unconditional `HEAD` cancellation to `@ModifyReturnValue` so other mods' fuel hooks are preserved, and wrapped `ItemStackHookMixin#addAttributeTooltips` `ThreadLocal` state in `try`/`finally`.
+- **Entity Loot Tables:**
+  - **Quark Woven:** moved item loot functions (`set_count`, conditional `furnace_smelt`, and `enchanted_count_increase`) from the pool level onto each `minecraft:item` entry in Crab, Forgotten, Foxhound, and Wraith loot tables (and synced `QuarkEntityLootTableProvider`), fixing EMI Loot hiding raw Crab Leg drops and omitting average drop counts.
 
 ## Quark Woven 4.1.490.3+1.21.1 / Zeta Woven 1.1.41.3+1.21.1
 
